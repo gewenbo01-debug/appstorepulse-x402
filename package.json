@@ -1,0 +1,27 @@
+{
+  "name": "appstorepulse-x402",
+  "version": "1.0.0",
+  "description": "Zero-API-key Apple App Store product intelligence, live ASO SERP saturation ranker, and 1-2 star customer review pain-point miner via Base USDC x402 & MCP.",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "appstorepulse-x402": "bin/cli.mjs"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/verify.mjs"
+  },
+  "keywords": [
+    "appstore",
+    "itunes",
+    "aso",
+    "reviews-mining",
+    "competitor-analysis",
+    "mcp",
+    "x402",
+    "usdc",
+    "base",
+    "ai-agent"
+  ],
+  "license": "MIT"
+}

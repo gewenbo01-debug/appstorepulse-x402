@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gewenbo01-debug/appstorepulse-x402",
+  "title": "AppStorePulse x402",
+  "description": "Zero-API-key Apple App Store product intelligence, live ASO SERP competitor saturation ranker, and 1-2 star customer review pain-point miner via Base USDC x402 & MCP.",
+  "repository": {
+    "url": "https://github.com/gewenbo01-debug/appstorepulse-x402",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "icons": [
+    {
+      "src": "https://appstore.psyverse.fun/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://appstore.psyverse.fun/mcp"
+    }
+  ]
+}
