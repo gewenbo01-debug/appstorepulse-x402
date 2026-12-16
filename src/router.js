@@ -48,8 +48,8 @@ import {
   verifyOnChainStablecoinOrder,
 } from "./txVerifier.js";
 import {
-  buildCompactPaymentHeader,
   buildPaymentRequiredBody,
+  encodeBase64Json,
   extractPaymentHeader,
   verifyAndSettleX402,
 } from "./x402.js";
@@ -123,7 +123,7 @@ async function handlePaidX402Route({
 
   if (!paymentPayload) {
     const body = buildPaymentRequiredBody({ amountAtomic, resourceUrl, description, bazaarMeta });
-    const headerVal = buildCompactPaymentHeader({ amountAtomic, resourceUrl, description });
+    const headerVal = encodeBase64Json(body);
     sendJson(req, res, 402, body, { "PAYMENT-REQUIRED": headerVal });
     return;
   }

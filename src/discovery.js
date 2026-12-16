@@ -4,10 +4,12 @@
 
 import {
   APPSTORE_GUIDES,
+  BASE_USDC_ADDRESS,
   CANONICAL_URL,
   DEFAULT_APP_ID,
   DEFAULT_COUNTRY,
   DEFAULT_SEARCH_TERM,
+  PAYMENT_PORTAL,
   PAY_TO_ADDRESS,
   PRICING,
   SERVICE_ID,
@@ -174,19 +176,30 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
       version: SERVICE_VERSION,
       description:
         "Zero-API-key Apple App Store product lookup, ASO SERP saturation ranker, and 1-2 star customer review pain-point miner.",
+      "x-guidance":
+        "Use FREE GET /api/scan or /api/sample/* first. Call PAID GET/POST /api/appstore/product ($0.002), /api/appstore/search ($0.003), or /api/appstore/reviews-miner ($0.004) via Base USDC x402.",
+      contact: {
+        name: "Psyverse",
+        url: PAYMENT_PORTAL,
+      },
     },
     servers: [{ url: baseUrl }],
     paths: {
       "/api/health": {
-        get: { summary: "Service health and endpoint pricing", responses: { 200: { description: "OK" } } },
+        get: {
+          summary: "Service health and endpoint pricing",
+          security: [],
+          responses: { 200: { description: "OK" } },
+        },
       },
       "/api/scan": {
         get: {
           summary: "Free live preview across product lookup, SERP search, or review pain-point mining",
+          security: [],
           parameters: [
-            { name: "mode", in: "query", schema: { type: "string", enum: ["product", "search", "reviews"] } },
-            { name: "id", in: "query", schema: { type: "string" } },
-            { name: "term", in: "query", schema: { type: "string" } },
+            { name: "mode", in: "query", schema: { type: "string", enum: ["product", "search", "reviews"], default: "product" } },
+            { name: "id", in: "query", schema: { type: "string", default: DEFAULT_APP_ID } },
+            { name: "term", in: "query", schema: { type: "string", default: DEFAULT_SEARCH_TERM } },
             { name: "country", in: "query", schema: { type: "string", default: "us" } },
           ],
           responses: { 200: { description: "Live App Store preview result" } },
@@ -195,6 +208,10 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
       "/api/appstore/product": {
         get: {
           summary: "Paid x402 ($0.002 Base USDC) Apple App Store product profile & ASO audit",
+          "x-payment-info": {
+            protocols: [{ x402: { network: "eip155:8453", asset: BASE_USDC_ADDRESS } }],
+            price: { mode: "fixed", amount: "0.002", currency: "USD" },
+          },
           parameters: [
             { name: "id", in: "query", required: false, schema: { type: "string", default: DEFAULT_APP_ID } },
             { name: "country", in: "query", required: false, schema: { type: "string", default: DEFAULT_COUNTRY } },
@@ -208,6 +225,10 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
       "/api/appstore/search": {
         get: {
           summary: "Paid x402 ($0.003 Base USDC) App Store SERP competitor ranker & entry difficulty",
+          "x-payment-info": {
+            protocols: [{ x402: { network: "eip155:8453", asset: BASE_USDC_ADDRESS } }],
+            price: { mode: "fixed", amount: "0.003", currency: "USD" },
+          },
           parameters: [
             { name: "term", in: "query", required: false, schema: { type: "string", default: DEFAULT_SEARCH_TERM } },
             { name: "country", in: "query", required: false, schema: { type: "string", default: DEFAULT_COUNTRY } },
@@ -222,6 +243,10 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
       "/api/appstore/reviews-miner": {
         get: {
           summary: "Paid x402 ($0.004 Base USDC) 1-2 star App Store customer review pain-point miner",
+          "x-payment-info": {
+            protocols: [{ x402: { network: "eip155:8453", asset: BASE_USDC_ADDRESS } }],
+            price: { mode: "fixed", amount: "0.004", currency: "USD" },
+          },
           parameters: [
             { name: "id", in: "query", required: false, schema: { type: "string", default: DEFAULT_APP_ID } },
             { name: "country", in: "query", required: false, schema: { type: "string", default: DEFAULT_COUNTRY } },
