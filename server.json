@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.gewenbo01-debug/appstorepulse-x402",
   "title": "AppStorePulse x402",
-  "description": "Zero-API-key Apple App Store product intelligence, live ASO SERP competitor saturation ranker, and 1-2 star customer review pain-point miner via Base USDC x402 & MCP.",
+  "description": "Zero-key Apple App Store product lookup, ASO SERP ranker & 1-2 star review pain miner (MCP + x402).",
   "repository": {
     "url": "https://github.com/gewenbo01-debug/appstorepulse-x402",
     "source": "github"
