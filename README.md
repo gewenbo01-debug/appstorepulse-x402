@@ -1,5 +1,7 @@
 # AppStorePulse x402 · Apple App Store ASO & Review Pain-Point Observatory
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-gewenbo01-debug-appstorepulse-x402-5337e4be/badge.svg)](https://www.tensorblock.co/mcp/servers/github-gewenbo01-debug-appstorepulse-x402-5337e4be)
+
 Live, zero-API-key Apple App Store product intelligence, ASO SERP saturation ranker, and 1–2 star customer review pain-point miner for indie iOS builders, growth teams, and autonomous AI agents.
 
 ## Links
